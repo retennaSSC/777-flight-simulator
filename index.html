@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#07111d">
+  <title>777 Flight Simulator — Mobile Prototype</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+  </script>
+</head>
+<body>
+  <div id="app">
+    <canvas id="view"></canvas>
+    <div id="loading">ЗАГРУЗКА СИМУЛЯТОРА…</div>
+
+    <header class="topbar">
+      <div class="brand"><b>777</b><span>FLIGHT SIM</span></div>
+      <div class="status"><i id="engineLamp"></i><span id="phase">PARKED</span></div>
+      <button id="menuButton" class="glass small">☰</button>
+    </header>
+
+    <section class="instruments">
+      <div class="instrument"><small>IAS</small><strong id="ias">0</strong><em>KT</em></div>
+      <div class="instrument"><small>ALT</small><strong id="altitude">0</strong><em>FT</em></div>
+      <div class="instrument"><small>V/S</small><strong id="vspeed">0</strong><em>FT/MIN</em></div>
+      <div class="instrument"><small>HDG</small><strong id="heading">000</strong><em>DEG</em></div>
+      <div class="instrument"><small>AOA</small><strong id="aoa">0.0</strong><em>DEG</em></div>
+    </section>
+
+    <div class="left-stack">
+      <div class="mini-readout"><span>FLAPS</span><b id="flapValue">0</b></div>
+      <div class="mini-readout"><span>GEAR</span><b id="gearValue">DOWN</b></div>
+      <div class="mini-readout"><span>SPOILERS</span><b id="spoilerValue">0%</b></div>
+      <div class="mini-readout"><span>THRUST</span><b id="thrustValue">0%</b></div>
+    </div>
+
+    <div class="right-controls">
+      <div class="control-group">
+        <label>THROTTLE <b id="throttleText">0%</b></label>
+        <input id="throttle" class="vertical-range" type="range" min="0" max="100" value="0">
+      </div>
+      <div class="control-group">
+        <label>FLAPS</label>
+        <div class="stepper">
+          <button data-flap="-1">−</button><b id="flapStep">0</b><button data-flap="1">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="bottom-controls">
+      <div class="stick-area">
+        <span class="control-caption">PITCH / ROLL</span>
+        <div id="stick" class="stick"><div id="stickKnob"></div></div>
+      </div>
+      <div class="action-grid">
+        <button id="gearBtn" class="glass">GEAR<br><b>DOWN</b></button>
+        <button id="spoilerBtn" class="glass">SPEED<br><b>BRAKE</b></button>
+        <button id="brakeBtn" class="glass">WHEEL<br><b>BRAKES</b></button>
+        <button id="reverseBtn" class="glass">THRUST<br><b>REV</b></button>
+        <button id="engineBtn" class="glass">ENGINES<br><b>START</b></button>
+        <button id="cameraBtn" class="glass">CAMERA<br><b>CHANGE</b></button>
+      </div>
+    </div>
+
+    <div id="menu" class="modal hidden">
+      <div class="panel">
+        <div class="panel-head"><div><small>FLIGHT DECK</small><h1>777 Simulator</h1></div><button id="closeMenu" class="glass small">✕</button></div>
+        <p>Мобильный прототип физической модели широкофюзеляжного авиалайнера.</p>
+        <div class="menu-grid">
+          <button id="resume" class="primary">ПРОДОЛЖИТЬ ПОЛЁТ</button>
+          <button id="reset" class="glass">СБРОСИТЬ САМОЛЁТ</button>
+          <button id="help" class="glass">УПРАВЛЕНИЕ И ПОДСКАЗКИ</button>
+        </div>
+        <div id="helpText" class="help hidden">
+          <b>Управление</b><br>
+          Ползунок справа — тяга. Виртуальный стик — тангаж и крен. Кнопки — шасси, спойлеры, тормоза, реверс и запуск двигателей. Закрылки переключаются кнопками − / +.<br><br>
+          Для взлёта: запусти двигатели, выставь закрылки, увеличь тягу, разгонись и плавно потяни стик на себя. Не убирай шасси до уверенного отрыва. Для посадки снижай скорость, выпускай шасси и закрылки, затем используй спойлеры и тормоза после касания.
+        </div>
+        <small class="disclaimer">Учебный игровой прототип. Не использовать для реального пилотирования.</small>
+      </div>
+    </div>
+    <div id="toast"></div>
+  </div>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
